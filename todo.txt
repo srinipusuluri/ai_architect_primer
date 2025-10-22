@@ -1,0 +1,12 @@
+- [x] Open HTML file in browser
+- [x] Add footer with "prepared by srini pusuluri"
+- [x] Add LinkedIn link to footer
+- [x] Ensure all navigation links work properly
+- [x] Add comprehensive AI Agent Glossary section
+- [x] Change title to "Agentic AI Hub"
+- [x] Successfully launched and verified website in browser
+- [x] Add interactive AI/ML Technology Ladder with tool tags and icons
+- [x] Create detailed technical documentation in tech.html
+- [x] Add cross-references between main site and tech docs
+- [x] Update tech.html with OpenAI, HuggingFace, Ollama, LangChain details
+- [x] Change title to "AI FOR ALL - Agentic AI Hub"

@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/ML Technical Documentation - AI FOR ALL - Agentic AI Hub</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --dark-bg: #1a1a2e;
+            --darker-bg: #16213e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: var(--primary-gradient);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a8a8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .tech-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .tech-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tech-icon {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            background: var(--accent-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .tech-category {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .tech-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .tech-features {
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            color: var(--text-secondary);
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gradient);
+        }
+
+        .tech-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-link {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .tech-link.secondary {
+            background: var(--success-gradient);
+        }
+
+        .tech-link.github {
+            background: linear-gradient(135deg, #333, #555);
+        }
+
+        .search-container {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>AI/ML Technical Documentation</h1>
+            <p>Comprehensive technical reference for AI/ML frameworks, tools, and platforms</p>
+        </div>
+    </section>
+
+    <div class="search-container">
+        <div class="container">
+            <input type="text" class="search-input" placeholder="Search technologies, frameworks, or tools..." onkeyup="filterTechCards(this.value)">
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🤖 AI/ML Frameworks</h2>
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="cpu"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">PyTorch</div>
+                            <div class="tech-category">Deep Learning Framework</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source machine learning framework with dynamic computation graphs, automatic differentiation, and extensive ecosystem for research and production.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Dynamic computation graphs</li>
+                            <li>Automatic differentiation</li>
+                            <li>Distributed training support</li>
+                            <li>Rich ecosystem (torchvision, torchaudio)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://pytorch.org/docs/stable/index.html" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/pytorch/pytorch" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://pytorch.org/tutorials/" class="tech-link secondary" target="_blank">🎓 Tutorials</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="layers"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">TensorFlow</div>
+                            <div class="tech-category">Machine Learning Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        End-to-end open-source platform for machine learning with comprehensive ecosystem for model development, training, and deployment.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Static and dynamic graphs</li>
+                            <li>Production deployment tools</li>
+                            <li>TensorFlow Extended (TFX)</li>
+                            <li>Model optimization toolkit</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.tensorflow.org/api_docs" class="tech-link" target="_blank">📖 API Docs</a>
+                        <a href="https://github.com/tensorflow/tensorflow" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://www.tensorflow.org/tutorials" class="tech-link secondary" target="_blank">🎓 Learn</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="git-branch"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">LangChain</div>
+                            <div class="tech-category">LLM Application Framework</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Framework for developing applications powered by language models with modular components for chains, agents, and memory systems.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Chain composition</li>
+                            <li>Memory management</li>
+                            <li>Tool integration</li>
+                            <li>Agent frameworks</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://python.langchain.com/docs/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/langchain-ai/langchain" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://python.langchain.com/docs/tutorials/" class="tech-link secondary" target="_blank">🎓 Tutorials</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">
+                            <i data-lucide="search"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">LlamaIndex</div>
+                            <div class="tech-category">RAG Framework</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Data framework for LLM applications with advanced RAG capabilities, document indexing, and query processing over large knowledge bases.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Document indexing</li>
+                            <li>Advanced RAG patterns</li>
+                            <li>Multi-modal support</li>
+                            <li>Query optimization</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.llamaindex.ai/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/run-llama/llama_index" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://docs.llamaindex.ai/en/stable/understanding/" class="tech-link secondary" target="_blank">📚 Concepts</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">AutoGen</div>
+                            <div class="tech-category">Multi-Agent Framework</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Framework for developing LLM applications with multi-agent conversations, enabling complex workflows through agent interactions.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Multi-agent conversations</li>
+                            <li>Code execution</li>
+                            <li>Human oversight</li>
+                            <li>Customizable agents</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://microsoft.github.io/autogen/docs/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/microsoft/autogen" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://microsoft.github.io/autogen/docs/tutorial/" class="tech-link secondary" target="_blank">🎓 Tutorial</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                            <i data-lucide="route"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Ray</div>
+                            <div class="tech-category">Distributed Computing</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Unified framework for scaling AI and Python applications from single machines to large clusters with distributed computing capabilities.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Distributed training</li>
+                            <li>Model serving</li>
+                            <li>Reinforcement learning</li>
+                            <li>Hyperparameter tuning</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.ray.io/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/ray-project/ray" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://docs.ray.io/en/latest/ray-core/walkthrough.html" class="tech-link secondary" target="_blank">🚀 Getting Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🧠 Large Language Models</h2>
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #10a37f, #44a08d);">
+                            <i data-lucide="brain"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">GPT-4</div>
+                            <div class="tech-category">Large Language Model</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Advanced multimodal language model by OpenAI with enhanced reasoning, image understanding, and function calling capabilities.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Multimodal (text + images)</li>
+                            <li>Advanced reasoning</li>
+                            <li>Function calling</li>
+                            <li>128K context window</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://platform.openai.com/docs/models/gpt-4" class="tech-link" target="_blank">📖 Model Guide</a>
+                        <a href="https://openai.com/gpt-4" class="tech-link secondary" target="_blank">🌐 OpenAI</a>
+                        <a href="https://platform.openai.com/docs/api-reference" class="tech-link" target="_blank">🔧 API Reference</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #4285f4, #34a853);">
+                            <i data-lucide="brain"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Gemini</div>
+                            <div class="tech-category">Multimodal AI Model</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Google's most advanced AI model family with native multimodal capabilities, long context understanding, and real-time processing.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Native multimodal</li>
+                            <li>2M+ token context</li>
+                            <li>Real-time responses</li>
+                            <li>Advanced reasoning</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://ai.google.dev/models/gemini" class="tech-link" target="_blank">📖 Model Docs</a>
+                        <a href="https://cloud.google.com/vertex-ai" class="tech-link secondary" target="_blank">☁️ Vertex AI</a>
+                        <a href="https://ai.google.dev/api" class="tech-link" target="_blank">🔧 API</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff9900, #232f3e);">
+                            <i data-lucide="brain"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Claude</div>
+                            <div class="tech-category">AI Assistant</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Anthropic's advanced AI model with strong alignment, safety features, and 200K context window for complex reasoning tasks.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Constitutional AI</li>
+                            <li>200K context window</li>
+                            <li>Strong safety alignment</li>
+                            <li>Advanced reasoning</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.anthropic.com/claude/docs" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://www.anthropic.com/claude" class="tech-link secondary" target="_blank">🌐 Claude</a>
+                        <a href="https://console.anthropic.com/" class="tech-link" target="_blank">🔧 Console</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #4ecdc4);">
+                            <i data-lucide="brain"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Llama 3.1</div>
+                            <div class="tech-category">Open Source LLM</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Meta's most advanced open-source language model with 405B parameters, multilingual support, and strong performance across benchmarks.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>405B parameters</li>
+                            <li>Multilingual support</li>
+                            <li>Open source</li>
+                            <li>Strong benchmarks</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://llama.meta.com/llama3/" class="tech-link" target="_blank">📖 Model Card</a>
+                        <a href="https://github.com/meta-llama/llama3" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://huggingface.co/meta-llama/Llama-3.1-405B" class="tech-link secondary" target="_blank">🤗 Hugging Face</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="bot"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">OpenAI</div>
+                            <div class="tech-category">AI Research & Development</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Leading AI research company developing advanced language models, multimodal systems, and AI safety research with global impact.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>GPT model family</li>
+                            <li>Multimodal AI (GPT-4o)</li>
+                            <li>API platform</li>
+                            <li>Safety research</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://platform.openai.com/docs/" class="tech-link" target="_blank">📖 API Docs</a>
+                        <a href="https://openai.com/research/" class="tech-link secondary" target="_blank">🔬 Research</a>
+                        <a href="https://platform.openai.com/playground" class="tech-link" target="_blank">🎮 Playground</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="database"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Hugging Face</div>
+                            <div class="tech-category">Open Source AI Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source platform and community for machine learning with model hub, datasets, and collaborative AI development tools.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Model Hub (500K+ models)</li>
+                            <li>Transformers library</li>
+                            <li>Dataset hosting</li>
+                            <li>Community collaboration</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://huggingface.co/docs" class="tech-link" target="_blank">📖 Documentation</a>
+                        <a href="https://github.com/huggingface" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://huggingface.co/models" class="tech-link secondary" target="_blank">🎯 Model Hub</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                            <i data-lucide="download"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Ollama</div>
+                            <div class="tech-category">Local LLM Runner</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source tool for running large language models locally on consumer hardware with simple API and model management.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Local model execution</li>
+                            <li>Consumer hardware support</li>
+                            <li>Model library</li>
+                            <li>REST API interface</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://github.com/ollama/ollama" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://ollama.com/library" class="tech-link" target="_blank">📚 Model Library</a>
+                        <a href="https://ollama.com/download" class="tech-link secondary" target="_blank">⬇️ Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">☁️ Cloud AI Platforms</h2>
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff9900, #232f3e);">
+                            <i data-lucide="cloud"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">AWS Bedrock</div>
+                            <div class="tech-category">Foundation Model Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Fully managed service providing access to foundation models from leading AI companies with security, privacy, and responsible AI features.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Multiple model providers</li>
+                            <li>Enterprise security</li>
+                            <li>Model customization</li>
+                            <li>Agent development</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.aws.amazon.com/bedrock/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://aws.amazon.com/bedrock/" class="tech-link secondary" target="_blank">🌐 AWS</a>
+                        <a href="https://console.aws.amazon.com/bedrock" class="tech-link" target="_blank">🔧 Console</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #4285f4, #34a853);">
+                            <i data-lucide="cloud"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Vertex AI</div>
+                            <div class="tech-category">Unified ML Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Google's unified platform for building, deploying, and scaling ML models with foundation models, custom training, and MLOps capabilities.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Foundation models</li>
+                            <li>Custom model training</li>
+                            <li>Model Garden</li>
+                            <li>Generative AI support</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://cloud.google.com/vertex-ai/docs" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://cloud.google.com/vertex-ai" class="tech-link secondary" target="_blank">☁️ Google Cloud</a>
+                        <a href="https://console.cloud.google.com/vertex-ai" class="tech-link" target="_blank">🔧 Console</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #10a37f, #44a08d);">
+                            <i data-lucide="cloud"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Azure OpenAI</div>
+                            <div class="tech-category">AI Model Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Microsoft's enterprise-grade AI platform providing access to OpenAI models with Azure security, compliance, and responsible AI features.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>OpenAI model access</li>
+                            <li>Enterprise security</li>
+                            <li>Compliance features</li>
+                            <li>Global availability</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://azure.microsoft.com/en-us/products/ai-services/openai-service" class="tech-link secondary" target="_blank">🌐 Azure</a>
+                        <a href="https://oai.azure.com/" class="tech-link" target="_blank">🔧 Playground</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🔍 Vector Databases & Search</h2>
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #f9ca24, #f0932b);">
+                            <i data-lucide="database"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">FAISS</div>
+                            <div class="tech-category">Vector Similarity Search</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Facebook AI Similarity Search library for efficient similarity search and clustering of dense vectors with GPU acceleration support.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>High-performance similarity search</li>
+                            <li>GPU acceleration</li>
+                            <li>Multiple index types</li>
+                            <li>Clustering algorithms</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://faiss.ai/" class="tech-link" target="_blank">📖 Documentation</a>
+                        <a href="https://github.com/facebookresearch/faiss" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://faiss.ai/cpp_api.html" class="tech-link secondary" target="_blank">🔧 C++ API</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                            <i data-lucide="database"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Chroma</div>
+                            <div class="tech-category">AI-Native Vector Database</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source embedding database designed for AI applications with built-in search, filtering, and metadata capabilities.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Built-in embeddings</li>
+                            <li>Metadata filtering</li>
+                            <li>Multi-modal support</li>
+                            <li>Python-native API</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.trychroma.com/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/chroma-core/chroma" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://docs.trychroma.com/getting-started" class="tech-link secondary" target="_blank">🚀 Getting Started</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                            <i data-lucide="database"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">pgvector</div>
+                            <div class="tech-category">PostgreSQL Vector Extension</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source PostgreSQL extension for vector similarity search enabling traditional databases to handle embedding-based queries.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>PostgreSQL native</li>
+                            <li>Multiple distance metrics</li>
+                            <li>ACID compliance</li>
+                            <li>Enterprise features</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://github.com/pgvector/pgvector" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://pgvector.org/" class="tech-link" target="_blank">📖 Documentation</a>
+                        <a href="https://pgvector.org/performance/" class="tech-link secondary" target="_blank">⚡ Performance</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #10a37f, #44a08d);">
+                            <i data-lucide="search"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">text-embedding-3</div>
+                            <div class="tech-category">Text Embedding Model</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        OpenAI's advanced text embedding model with 1536 dimensions, optimized for retrieval and similarity search applications.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>1536 dimensions</li>
+                            <li>Optimized for retrieval</li>
+                            <li>Multiple sizes available</li>
+                            <li>Cost effective</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://platform.openai.com/docs/guides/embeddings" class="tech-link" target="_blank">📖 Embeddings Guide</a>
+                        <a href="https://platform.openai.com/docs/models/embeddings" class="tech-link secondary" target="_blank">📊 Model Details</a>
+                        <a href="https://openai.com/blog/new-embedding-models-and-api-updates" class="tech-link" target="_blank">📰 Blog Post</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🏗️ Infrastructure & Orchestration</h2>
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #326ce5, #1e3a8a);">
+                            <i data-lucide="container"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Kubernetes</div>
+                            <div class="tech-category">Container Orchestration</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source container orchestration platform for automating deployment, scaling, and management of containerized applications.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Container orchestration</li>
+                            <li>Auto-scaling</li>
+                            <li>Service discovery</li>
+                            <li>Load balancing</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://kubernetes.io/docs/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/kubernetes/kubernetes" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://kubernetes.io/docs/tutorials/" class="tech-link secondary" target="_blank">🎓 Tutorials</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #2496ed, #1e5a8a);">
+                            <i data-lucide="package"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Docker</div>
+                            <div class="tech-category">Container Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Platform for developing, shipping, and running applications in containers with isolation and portability across environments.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Container runtime</li>
+                            <li>Image management</li>
+                            <li>Multi-stage builds</li>
+                            <li>Security scanning</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.docker.com/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/docker" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://docs.docker.com/get-started/" class="tech-link secondary" target="_blank">🚀 Get Started</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                            <i data-lucide="database"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">PostgreSQL</div>
+                            <div class="tech-category">Relational Database</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Advanced open-source relational database with ACID compliance, extensibility, and support for complex queries and data types.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>ACID compliance</li>
+                            <li>Advanced indexing</li>
+                            <li>JSON support</li>
+                            <li>Extensibility</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.postgresql.org/docs/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/postgres/postgres" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://www.postgresql.org/docs/current/tutorial.html" class="tech-link secondary" target="_blank">🎓 Tutorial</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff9900, #232f3e);">
+                            <i data-lucide="hard-drive"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Amazon S3</div>
+                            <div class="tech-category">Object Storage</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Scalable object storage service with 99.999999999% durability, global accessibility, and integration with AWS services ecosystem.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>11 9's durability</li>
+                            <li>Global accessibility</li>
+                            <li>Multiple storage classes</li>
+                            <li>Event notifications</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.aws.amazon.com/s3/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://aws.amazon.com/s3/" class="tech-link secondary" target="_blank">🌐 AWS S3</a>
+                        <a href="https://docs.aws.amazon.com/s3/api/" class="tech-link" target="_blank">🔧 API Reference</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📊 MLOps & Observability</h2>
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #f9ca24, #f0932b);">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">MLflow</div>
+                            <div class="tech-category">ML Lifecycle Management</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source platform for managing the ML lifecycle including experimentation, reproducibility, deployment, and model registry.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Experiment tracking</li>
+                            <li>Model registry</li>
+                            <li>Model deployment</li>
+                            <li>Reproducibility</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://mlflow.org/docs/latest/index.html" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/mlflow/mlflow" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://mlflow.org/docs/latest/tutorials-and-examples/tutorial.html" class="tech-link secondary" target="_blank">🎓 Tutorial</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Kubeflow</div>
+                            <div class="tech-category">Kubernetes ML Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Machine learning toolkit for Kubernetes with components for model training, serving, and pipeline orchestration on Kubernetes.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Pipeline orchestration</li>
+                            <li>Model serving</li>
+                            <li>Training operators</li>
+                            <li>Kubernetes native</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.kubeflow.org/docs/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/kubeflow/kubeflow" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://www.kubeflow.org/docs/started/getting-started/" class="tech-link secondary" target="_blank">🚀 Getting Started</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #fd79a8, #fdcb6e);">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Weights & Biases</div>
+                            <div class="tech-category">ML Operations Platform</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Developer-first MLOps platform for experiment tracking, model management, and collaboration with dataset versioning capabilities.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Experiment tracking</li>
+                            <li>Model monitoring</li>
+                            <li>Dataset versioning</li>
+                            <li>Collaboration tools</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://docs.wandb.ai/" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/wandb/wandb" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://wandb.ai/site" class="tech-link secondary" target="_blank">🌐 Platform</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Langfuse</div>
+                            <div class="tech-category">LLM Observability</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Open-source observability platform for LLM applications with tracing, monitoring, and analytics for AI system performance.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>LLM tracing</li>
+                            <li>Performance monitoring</li>
+                            <li>Token usage tracking</li>
+                            <li>Debugging tools</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://langfuse.com/docs" class="tech-link" target="_blank">📖 Docs</a>
+                        <a href="https://github.com/langfuse/langfuse" class="tech-link github" target="_blank">💻 GitHub</a>
+                        <a href="https://langfuse.com/" class="tech-link secondary" target="_blank">🌐 Platform</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💼 Business Applications</h2>
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">CRM Agents</div>
+                            <div class="tech-category">Customer Relationship Management</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI-powered agents that automate customer relationship management tasks including lead qualification, follow-ups, and customer support.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Lead qualification</li>
+                            <li>Automated follow-ups</li>
+                            <li>Customer insights</li>
+                            <li>Sales automation</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.salesforce.com/products/einstein/" class="tech-link" target="_blank">🤖 Salesforce Einstein</a>
+                        <a href="https://www.hubspot.com/products/ai" class="tech-link secondary" target="_blank">🎯 HubSpot AI</a>
+                        <a href="https://dynamics.microsoft.com/en-us/ai/" class="tech-link" target="_blank">💼 Microsoft Dynamics</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">
+                            <i data-lucide="bot"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">AI Copilots</div>
+                            <div class="tech-category">AI Assistant Systems</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Intelligent assistant systems that help users with coding, writing, analysis, and various professional tasks through natural language interaction.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Code generation</li>
+                            <li>Document analysis</li>
+                            <li>Task automation</li>
+                            <li>Context awareness</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://github.com/features/copilot" class="tech-link" target="_blank">💻 GitHub Copilot</a>
+                        <a href="https://azure.microsoft.com/en-us/products/ai-services/ai-studio" class="tech-link secondary" target="_blank">🌐 Azure AI Studio</a>
+                        <a href="https://copilot.microsoft.com/" class="tech-link" target="_blank">🪟 Microsoft 365 Copilot</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Document QA</div>
+                            <div class="tech-category">Document Question Answering</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI systems that can understand, analyze, and answer questions about documents, contracts, and other text-based content.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Document understanding</li>
+                            <li>Question answering</li>
+                            <li>Content summarization</li>
+                            <li>Multi-format support</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://haystack.deepset.ai/" class="tech-link" target="_blank">🌾 Haystack</a>
+                        <a href="https://www.elastic.co/enterprise-search" class="tech-link secondary" target="_blank">🔍 Elastic Search</a>
+                        <a href="https://docs.llamaindex.ai/en/stable/" class="tech-link" target="_blank">📚 LlamaIndex</a>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #f9ca24, #f0932b);">
+                            <i data-lucide="code"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Code Generation</div>
+                            <div class="tech-category">AI-Powered Development</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI tools that generate, review, and optimize code across multiple programming languages with context awareness and best practices.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Multi-language support</li>
+                            <li>Code completion</li>
+                            <li>Refactoring assistance</li>
+                            <li>Test generation</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://github.com/features/copilot" class="tech-link" target="_blank">💻 GitHub Copilot</a>
+                        <a href="https://code.visualstudio.com/docs/editor/artificial-intelligence" class="tech-link secondary" target="_blank">📝 VS Code AI</a>
+                        <a href="https://openai.com/chatgpt" class="tech-link" target="_blank">🤖 ChatGPT</a>
+                    </div>
+                </div>
+
+                <!-- Marketing and Campaign Management Use Cases -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #4ecdc4);">
+                            <i data-lucide="megaphone"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Marketing & Campaign Management</div>
+                            <div class="tech-category">AI-Powered Marketing Automation</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Comprehensive AI use cases for marketing automation, campaign management, and customer engagement optimization.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Campaign Management - Audience segmentation, marketing messages, campaign objectives, budget, performance metrics</li>
+                            <li>Advertising & Promotions - Ad content, target audience, channel preferences, ad performance data</li>
+                            <li>Trial Signup (Free/Promotional) - Customer information, signup details, trial duration</li>
+                            <li>Market Research Analysis - Competitor data, customer surveys, market trends, industry reports</li>
+                            <li>Target Audience Segmentation - Demographics, purchasing behavior, engagement data</li>
+                            <li>Campaign Strategy Development - Past campaign performance, customer segmentation, marketing goals</li>
+                            <li>Campaign Budget Allocation - Campaign goals, available budget, cost estimates for channels</li>
+                            <li>Marketing Channel Selection - Target audience data, channel performance, cost-per-acquisition</li>
+                            <li>Campaign Content Creation - Campaign goals, target audience, content guidelines</li>
+                            <li>A/B Testing Setup - Campaign variations, audience data, engagement metrics</li>
+                            <li>Campaign Calendar Planning - Campaign schedule, marketing events, holidays, product launches</li>
+                            <li>Marketing Automation Setup - Customer journey data, engagement triggers, content assets</li>
+                            <li>Social Media Campaign Setup - Social media metrics, audience demographics, campaign goals</li>
+                            <li>Email Marketing Template Creation - Audience data, content goals, past email performance</li>
+                            <li>Digital Advertising Setup - Target audience data, advertising budget, past ad performance</li>
+                            <li>Landing Page Optimization - Landing page performance metrics, user behavior, conversion data</li>
+                            <li>Campaign Tracking Implementation - Campaign performance metrics, conversion tracking setup, engagement data</li>
+                            <li>UTM Parameter Setup - Campaign URLs, source/medium, campaign names</li>
+                            <li>Campaign Retargeting - Campaign engagement data, customer segmentation data</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.hubspot.com/products/marketing" class="tech-link" target="_blank">🎯 HubSpot Marketing</a>
+                        <a href="https://marketingplatform.google.com/" class="tech-link secondary" target="_blank">📊 Google Marketing</a>
+                        <a href="https://www.adobe.com/creativecloud.html" class="tech-link" target="_blank">🎨 Adobe Creative Cloud</a>
+                    </div>
+                </div>
+
+                <!-- Lead Management Use Cases -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                            <i data-lucide="target"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Lead Generation & Nurturing</div>
+                            <div class="tech-category">Sales Pipeline Automation</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI-powered solutions for lead generation, qualification, nurturing, and conversion optimization throughout the sales funnel.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Lead Generation - Customer contact info, lead sources, engagement data</li>
+                            <li>Lead Nurturing - Lead data, engagement metrics, customer journey details</li>
+                            <li>Lead Qualification - Lead demographics, engagement, and interaction data</li>
+                            <li>Lead Conversion - Lead status, sales interaction logs, and qualification criteria</li>
+                            <li>Lead Scoring Setup - Lead engagement data, behavior patterns, demographic information</li>
+                            <li>Lead Source Tracking - Lead generation data, marketing channels, conversion metrics</li>
+                            <li>Lead Assignment Rules Setup - Sales team data, lead demographics, and qualification criteria</li>
+                            <li>Duplicate Lead Prevention - Lead data, CRM records, lead capture forms</li>
+                            <li>Lead Data Enrichment - Raw lead data, third-party data sources, company information</li>
+                            <li>Lead Categorization - Lead demographic data, behavior patterns, interaction history</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.salesforce.com/products/sales-cloud/" class="tech-link" target="_blank">☁️ Salesforce Sales</a>
+                        <a href="https://www.pipedrive.com/" class="tech-link secondary" target="_blank">🔄 Pipedrive</a>
+                        <a href="https://www.freshworks.com/crm/" class="tech-link" target="_blank">🌱 Freshworks CRM</a>
+                    </div>
+                </div>
+
+                <!-- Account and Opportunity Management -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #f9ca24, #f0932b);">
+                            <i data-lucide="briefcase"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Account & Opportunity Management</div>
+                            <div class="tech-category">Sales Account Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Advanced AI applications for managing sales accounts, opportunities, and customer relationships with predictive analytics.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Account Planning - Account details, previous interactions, sales history</li>
+                            <li>Contact Follow-Up - Contact interaction history, communication logs</li>
+                            <li>Product Assignment to Opportunity - Opportunity details, customer requirements, product catalog</li>
+                            <li>Opportunity Creation - Lead data, account info, opportunity details (expected revenue, timeline)</li>
+                            <li>Opportunity Stage Advancement - Opportunity progress data, stage requirements</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.microsoft.com/en-us/dynamics-365" class="tech-link" target="_blank">💼 Dynamics 365</a>
+                        <a href="https://www.zoho.com/crm/" class="tech-link secondary" target="_blank">🎯 Zoho CRM</a>
+                        <a href="https://www.sugarcrm.com/" class="tech-link" target="_blank">🍭 SugarCRM</a>
+                    </div>
+                </div>
+
+                <!-- Quote and Order Management -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                            <i data-lucide="file-check"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Quote & Order Management</div>
+                            <div class="tech-category">Sales Operations Automation</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI-driven automation for quote generation, order processing, and subscription management with intelligent pricing.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Quote Creation - Product details, pricing, opportunity data</li>
+                            <li>Quote Approval - Quote details, internal approval requirements</li>
+                            <li>Order Creation - Quote, product, and account details</li>
+                            <li>Order Activation - Order details, customer confirmation</li>
+                            <li>Order Fulfillment - Order details, shipping info</li>
+                            <li>Subscription Creation - Customer details, subscription plan, billing info</li>
+                            <li>Subscription Provisioning - Subscription details, customer account data</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.conga.com/products/conga-quote/" class="tech-link" target="_blank">📄 Conga Quote</a>
+                        <a href="https://www.apttus.com/" class="tech-link secondary" target="_blank">⚖️ Apttus</a>
+                        <a href="https://www.oracle.com/applications/cx/" class="tech-link" target="_blank">🔶 Oracle CX</a>
+                    </div>
+                </div>
+
+                <!-- Asset and Entitlement Management -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                            <i data-lucide="package"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Asset & Entitlement Management</div>
+                            <div class="tech-category">Product Lifecycle Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Comprehensive AI solutions for managing product assets, entitlements, warranties, and service level agreements.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Asset Conversion - Product, account, and transaction details</li>
+                            <li>Entitlement Setup - Support level, customer account, service details</li>
+                            <li>Asset Tracking Setup - Asset data (serial numbers, purchase date, product type)</li>
+                            <li>Asset Lifecycle Management - Asset usage data, maintenance logs, warranty information</li>
+                            <li>Warranty Tracking - Warranty details, product purchase information, customer contracts</li>
+                            <li>Entitlement Rules Setup - Customer contract data, service-level agreements, product details</li>
+                            <li>Service Level Agreement (SLA) Setup - Contract terms, support entitlements, customer service data</li>
+                            <li>Maintenance Schedule Setup - Asset data, product lifecycle information, customer contracts</li>
+                            <li>Upgrade Path Mapping - Product lifecycle, customer usage data, asset performance</li>
+                            <li>Renewal Tracking - Contract terms, subscription details, usage data</li>
+                            <li>Usage Monitoring - Customer usage data, product analytics, service logs</li>
+                            <li>Compliance Tracking - Customer contract terms, legal requirements, product usage data</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.servicenow.com/products/asset-management.html" class="tech-link" target="_blank">🔧 ServiceNow Asset</a>
+                        <a href="https://www.bmc.com/it-solutions/asset-management.html" class="tech-link secondary" target="_blank">📊 BMC Asset</a>
+                        <a href="https://www.ibm.com/products/maximo" class="tech-link" target="_blank">🏭 IBM Maximo</a>
+                    </div>
+                </div>
+
+                <!-- Customer Support and Case Management -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #fd79a8, #fdcb6e);">
+                            <i data-lucide="headphones"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Customer Support & Case Management</div>
+                            <div class="tech-category">Intelligent Support Automation</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI-powered customer support solutions with case management, escalation, and knowledge base integration.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Case Creation Workflow - Customer support tickets, email interactions, call logs</li>
+                            <li>Case Assignment Rules - Case details, agent skills, workload distribution</li>
+                            <li>Priority Matrix Setup - Case severity, SLA requirements, customer profile data</li>
+                            <li>Escalation Rules - Case status, SLA compliance, customer escalation history</li>
+                            <li>SLA Monitoring - Case data, SLA terms, support team performance</li>
+                            <li>Knowledge Base Integration - Case history, common issues, knowledge base articles</li>
+                            <li>Solution Template Setup - Common case resolutions, customer issues, case logs</li>
+                            <li>Case Closure Criteria - Case details, customer satisfaction, issue resolution data</li>
+                            <li>Customer Satisfaction Survey - Case data, customer engagement history, support feedback</li>
+                            <li>Support Process - Support tickets, agent performance, customer feedback</li>
+                            <li>Case Follow-Up - Case history, customer details</li>
+                            <li>Case Management - Case status, assigned agents, support history</li>
+                            <li>Case Closure - Case resolution, customer feedback</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.zendesk.com/" class="tech-link" target="_blank">💬 Zendesk</a>
+                        <a href="https://www.intercom.com/" class="tech-link secondary" target="_blank">💭 Intercom</a>
+                        <a href="https://www.freshworks.com/freshdesk/" class="tech-link" target="_blank">🌱 Freshdesk</a>
+                    </div>
+                </div>
+
+                <!-- Customer Experience and Retention -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="heart"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Customer Experience & Retention</div>
+                            <div class="tech-category">CX Intelligence & Analytics</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Advanced AI applications for customer experience optimization, churn prediction, and retention strategies.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Know Your Customer (KYC) - Documents like ID, proof of address, and other customer details</li>
+                            <li>Customer Churn Prediction - Customer purchase history, interaction logs, support tickets, engagement metrics</li>
+                            <li>Event and Webinar Management - Event registrations, attendee engagement data, marketing touchpoints, post-event surveys</li>
+                            <li>Customer Onboarding - New customer details, product preferences, onboarding steps</li>
+                            <li>Cross-Sell and Up-Sell Recommendations - Customer purchase history, browsing data, interaction logs</li>
+                            <li>Customer Feedback Collection and Analysis - Feedback forms, survey responses, reviews, social media mentions</li>
+                            <li>Product Recommendation Engine - Customer preferences, purchase history, product attributes, browsing history</li>
+                            <li>Knowledge Base Article Generation - Customer support tickets, common issues, product documentation</li>
+                            <li>Product Training and Tutorial Generation - Product features, customer usage patterns, support ticket data</li>
+                            <li>Social Media Lead Identification - Social media interactions, customer mentions, hashtags, and comments</li>
+                            <li>Proposal Generation - Customer requirements, product details, pricing, and terms</li>
+                            <li>Billing and Payment Follow-Up Automation - Invoice data, payment history, billing schedules</li>
+                            <li>Customer Renewal Management - Subscription data, contract terms, renewal dates, customer usage metrics</li>
+                            <li>Customer Journey Mapping - Customer interactions, purchase history, touchpoints (email, web visits, etc.)</li>
+                            <li>Dynamic Discounting - Customer purchase history, order frequency, cart value, engagement</li>
+                            <li>Email Content Personalization - Customer data (preferences, history), engagement metrics, marketing goals</li>
+                            <li>Multi-Channel Customer Support Integration - Customer support interactions (email, phone, chat, social), case history</li>
+                            <li>Abandoned Cart Recovery - Shopping cart data, customer preferences, browsing history, engagement data</li>
+                            <li>Customer Lifetime Value (CLV) Prediction - Purchase history, engagement metrics, customer demographics</li>
+                            <li>Automated Contract Negotiation Support - Contract terms, customer requirements, negotiation history</li>
+                            <li>Predictive Inventory Management - Product demand, sales history, inventory levels, seasonal trends</li>
+                            <li>Customer Advocacy and Referral Programs - Customer satisfaction scores, engagement metrics, purchase history</li>
+                            <li>Smart Routing for Support Tickets - Support ticket data, customer case history, agent availability</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.qualtrics.com/" class="tech-link" target="_blank">📊 Qualtrics</a>
+                        <a href="https://www.medallia.com/" class="tech-link secondary" target="_blank">🎯 Medallia</a>
+                        <a href="https://www.satmetrix.com/" class="tech-link" target="_blank">📈 Satmetrix</a>
+                    </div>
+                </div>
+
+                <!-- Advanced Analytics and Insights -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Customer Analytics & Sentiment</div>
+                            <div class="tech-category">Advanced Business Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        Deep analytics and sentiment analysis for customer behavior, experience insights, and predictive modeling.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Customer Interest Prediction</li>
+                            <li>Sentiment Analysis</li>
+                            <li>Agent Response Optimization</li>
+                            <li>Frustration Detection</li>
+                            <li>Experience Accuracy Measurement</li>
+                            <li>Chat Interaction Insights</li>
+                            <li>Behavioral Analytics</li>
+                            <li>Predictive Modeling</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.tableau.com/" class="tech-link" target="_blank">📊 Tableau</a>
+                        <a href="https://powerbi.microsoft.com/" class="tech-link secondary" target="_blank">📈 Power BI</a>
+                        <a href="https://www.sisense.com/" class="tech-link" target="_blank">🔍 Sisense</a>
+                    </div>
+                </div>
+
+                <!-- E-commerce and Retail Applications -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                            <i data-lucide="shopping-cart"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">E-commerce & Retail AI</div>
+                            <div class="tech-category">Retail Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI applications for e-commerce optimization, inventory management, and personalized shopping experiences.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Product Recommendations</li>
+                            <li>Inventory Management</li>
+                            <li>Cart Recovery</li>
+                            <li>Dynamic Pricing</li>
+                            <li>Visual Search</li>
+                            <li>Customer Segmentation</li>
+                            <li>Supply Chain Optimization</li>
+                            <li>Demand Forecasting</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.shopify.com/enterprise" class="tech-link" target="_blank">🛒 Shopify Plus</a>
+                        <a href="https://www.bigcommerce.com/" class="tech-link secondary" target="_blank">🏪 BigCommerce</a>
+                        <a href="https://www.magento.com/" class="tech-link" target="_blank">🛍️ Magento</a>
+                    </div>
+                </div>
+
+                <!-- Financial Services Applications -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #f9ca24, #f0932b);">
+                            <i data-lucide="dollar-sign"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Financial Services AI</div>
+                            <div class="tech-category">FinTech Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI solutions for financial services including fraud detection, risk assessment, and automated financial operations.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Fraud Detection</li>
+                            <li>Risk Assessment</li>
+                            <li>Credit Scoring</li>
+                            <li>Automated Trading</li>
+                            <li>Regulatory Compliance</li>
+                            <li>Customer Verification</li>
+                            <li>Financial Planning</li>
+                            <li>Investment Analysis</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.bloomberg.com/professional/" class="tech-link" target="_blank">📊 Bloomberg Terminal</a>
+                        <a href="https://www.refinitiv.com/" class="tech-link secondary" target="_blank">🔍 Refinitiv</a>
+                        <a href="https://www.capitaliq.com/" class="tech-link" target="_blank">📈 Capital IQ</a>
+                    </div>
+                </div>
+
+                <!-- Healthcare Applications -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Healthcare AI</div>
+                            <div class="tech-category">Medical Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI applications for healthcare including diagnostics, patient care, and medical research optimization.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Medical Diagnostics</li>
+                            <li>Patient Monitoring</li>
+                            <li>Drug Discovery</li>
+                            <li>Treatment Planning</li>
+                            <li>Medical Imaging</li>
+                            <li>Clinical Documentation</li>
+                            <li>Patient Engagement</li>
+                            <li>Healthcare Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.ibm.com/watson/health" class="tech-link" target="_blank">🧬 IBM Watson Health</a>
+                        <a href="https://www.pathai.com/" class="tech-link secondary" target="_blank">🔬 PathAI</a>
+                        <a href="https://www.tempus.com/" class="tech-link" target="_blank">⏱️ Tempus</a>
+                    </div>
+                </div>
+
+                <!-- HR and Talent Management -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">HR & Talent Management</div>
+                            <div class="tech-category">Human Capital Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI-powered HR solutions for talent acquisition, employee engagement, and workforce optimization.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Talent Acquisition</li>
+                            <li>Employee Engagement</li>
+                            <li>Performance Management</li>
+                            <li>Learning & Development</li>
+                            <li>Workforce Planning</li>
+                            <li>Compensation Analysis</li>
+                            <li>Employee Retention</li>
+                            <li>Diversity & Inclusion</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.workday.com/" class="tech-link" target="_blank">💼 Workday</a>
+                        <a href="https://www.sap.com/products/human-resources.html" class="tech-link secondary" target="_blank">🌐 SAP SuccessFactors</a>
+                        <a href="https://www.oracle.com/applications/human-capital-management/" class="tech-link" target="_blank">🔶 Oracle HCM</a>
+                    </div>
+                </div>
+
+                <!-- Supply Chain and Logistics -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #fd79a8, #fdcb6e);">
+                            <i data-lucide="truck"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Supply Chain & Logistics</div>
+                            <div class="tech-category">Operations Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI applications for supply chain optimization, logistics management, and operational efficiency.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Demand Forecasting</li>
+                            <li>Inventory Optimization</li>
+                            <li>Route Optimization</li>
+                            <li>Warehouse Management</li>
+                            <li>Supplier Management</li>
+                            <li>Quality Control</li>
+                            <li>Risk Management</li>
+                            <li>Cost Optimization</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.sap.com/products/supply-chain-management.html" class="tech-link" target="_blank">🔄 SAP SCM</a>
+                        <a href="https://www.oracle.com/applications/supply-chain-management/" class="tech-link secondary" target="_blank">📦 Oracle SCM</a>
+                        <a href="https://www.manhattan.com/" class="tech-link" target="_blank">🚛 Manhattan</a>
+                    </div>
+                </div>
+
+                <!-- Legal and Compliance -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i data-lucide="scale"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Legal & Compliance AI</div>
+                            <div class="tech-category">Regulatory Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI solutions for legal research, compliance monitoring, and regulatory reporting automation.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Contract Analysis</li>
+                            <li>Legal Research</li>
+                            <li>Compliance Monitoring</li>
+                            <li>Regulatory Reporting</li>
+                            <li>Risk Assessment</li>
+                            <li>Document Review</li>
+                            <li>Case Management</li>
+                            <li>Due Diligence</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.thomsonreuters.com/en/legal.html" class="tech-link" target="_blank">⚖️ Thomson Reuters</a>
+                        <a href="https://www.lexisnexis.com/" class="tech-link secondary" target="_blank">📚 LexisNexis</a>
+                        <a href="https://www.wolterskluwer.com/en/solutions/legal" class="tech-link" target="_blank">📋 Wolters Kluwer</a>
+                    </div>
+                </div>
+
+                <!-- Manufacturing and IoT -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">
+                            <i data-lucide="settings"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Manufacturing & IoT</div>
+                            <div class="tech-category">Industrial Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI applications for smart manufacturing, predictive maintenance, and industrial automation.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Predictive Maintenance</li>
+                            <li>Quality Control</li>
+                            <li>Process Optimization</li>
+                            <li>Equipment Monitoring</li>
+                            <li>Energy Management</li>
+                            <li>Production Planning</li>
+                            <li>Safety Monitoring</li>
+                            <li>Asset Performance</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.ge.com/digital/applications/predix" class="tech-link" target="_blank">🏭 GE Predix</a>
+                        <a href="https://www.ptc.com/en/products/thingworx" class="tech-link secondary" target="_blank">🔧 PTC ThingWorx</a>
+                        <a href="https://www.siemens.com/global/en/products/automation.html" class="tech-link" target="_blank">⚙️ Siemens</a>
+                    </div>
+                </div>
+
+                <!-- Real Estate and Property Management -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                            <i data-lucide="home"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Real Estate & Property Management</div>
+                            <div class="tech-category">Property Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI solutions for real estate valuation, property management, and tenant experience optimization.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Property Valuation</li>
+                            <li>Market Analysis</li>
+                            <li>Tenant Screening</li>
+                            <li>Maintenance Management</li>
+                            <li>Rent Optimization</li>
+                            <li>Property Marketing</li>
+                            <li>Facility Management</li>
+                            <li>Energy Optimization</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.zillow.com/zestimate/" class="tech-link" target="_blank">🏠 Zillow Zestimate</a>
+                        <a href="https://www.procore.com/" class="tech-link secondary" target="_blank">🏗️ Procore</a>
+                        <a href="https://www.yardi.com/" class="tech-link" target="_blank">🏢 Yardi</a>
+                    </div>
+                </div>
+
+                <!-- Education and Training -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #f9ca24, #f0932b);">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Education & Training AI</div>
+                            <div class="tech-category">Learning Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI applications for personalized learning, training programs, and educational content optimization.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Personalized Learning</li>
+                            <li>Content Generation</li>
+                            <li>Assessment Automation</li>
+                            <li>Student Engagement</li>
+                            <li>Learning Analytics</li>
+                            <li>Course Recommendation</li>
+                            <li>Skill Gap Analysis</li>
+                            <li>Training Programs</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.coursera.org/" class="tech-link" target="_blank">📚 Coursera</a>
+                        <a href="https://www.duolingo.com/" class="tech-link secondary" target="_blank">🦉 Duolingo</a>
+                        <a href="https://www.khanacademy.org/" class="tech-link" target="_blank">🎓 Khan Academy</a>
+                    </div>
+                </div>
+
+                <!-- Media and Entertainment -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                            <i data-lucide="play-circle"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Media & Entertainment AI</div>
+                            <div class="tech-category">Content Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI solutions for content creation, recommendation systems, and audience engagement in media.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Content Recommendation</li>
+                            <li>Personalization</li>
+                            <li>Content Creation</li>
+                            <li>Audience Analysis</li>
+                            <li>Trend Prediction</li>
+                            <li>Ad Targeting</li>
+                            <li>Rights Management</li>
+                            <li>Performance Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.netflix.com/" class="tech-link" target="_blank">🎬 Netflix</a>
+                        <a href="https://www.spotify.com/" class="tech-link secondary" target="_blank">🎵 Spotify</a>
+                        <a href="https://www.youtube.com/" class="tech-link" target="_blank">📺 YouTube</a>
+                    </div>
+                </div>
+
+                <!-- Government and Public Sector -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                            <i data-lucide="building"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Government & Public Sector</div>
+                            <div class="tech-category">Civic Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI applications for government services, public administration, and citizen engagement.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Citizen Services</li>
+                            <li>Policy Analysis</li>
+                            <li>Public Safety</li>
+                            <li>Resource Allocation</li>
+                            <li>Compliance Monitoring</li>
+                            <li>Service Optimization</li>
+                            <li>Data Analytics</li>
+                            <li>Decision Support</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.palantir.com/" class="tech-link" target="_blank">🔍 Palantir</a>
+                        <a href="https://www.servicenow.com/solutions/public-sector.html" class="tech-link secondary" target="_blank">🏛️ ServiceNow Public</a>
+                        <a href="https://www.salesforce.com/solutions/industries/government/" class="tech-link" target="_blank">☁️ Salesforce Gov</a>
+                    </div>
+                </div>
+
+                <!-- Non-Profit and Social Impact -->
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: linear-gradient(135deg, #fd79a8, #fdcb6e);">
+                            <i data-lucide="heart-handshake"></i>
+                        </div>
+                        <div>
+                            <div class="tech-name">Non-Profit & Social Impact</div>
+                            <div class="tech-category">Social Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="tech-description">
+                        AI solutions for non-profit organizations, social impact measurement, and community engagement.
+                    </div>
+                    <div class="tech-features">
+                        <ul class="feature-list">
+                            <li>Impact Measurement</li>
+                            <li>Donor Management</li>
+                            <li>Volunteer Coordination</li>
+                            <li>Program Optimization</li>
+                            <li>Community Engagement</li>
+                            <li>Fundraising</li>
+                            <li>Grant Management</li>
+                            <li>Social Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="tech-links">
+                        <a href="https://www.blackbaud.com/" class="tech-link" target="_blank">🤝 Blackbaud</a>
+                        <a href="https://www.salesforce.org/" class="tech-link secondary" target="_blank">💙 Salesforce.org</a>
+                        <a href="https://www.bonterra.com/" class="tech-link" target="_blank">🌍 Bonterra</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Filter function for search
+        function filterTechCards(query) {
+            const cards = document.querySelectorAll('.tech-card');
+            const lowerQuery = query.toLowerCase();
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const shouldShow = text.includes(lowerQuery);
+
+                card.style.display = shouldShow ? 'block' : 'none';
+            });
+        }
+
+        // Add some CSS for mobile responsiveness
+        const style = document.createElement('style');
+        style.textContent = `
+            @media (max-width: 768px) {
+                .tech-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .hero h1 {
+                    font-size: 2.5rem;
+                }
+
+                .section-title {
+                    font-size: 2rem;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
