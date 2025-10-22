@@ -14,9 +14,10 @@ This comprehensive learning platform provides **everything you need** to master 
 ### 🚀 **Interactive Learning Platform**
 | File | 🏆 **Best For** | 🔍 **Key Features** | 📊 **Value Proposition** |
 |------|------------------|---------------------|--------------------------|
+| **`AI_Primer.html`** | **Comprehensive AI Education** | • 10 chapters of AI knowledge<br>• Vibrant single-page app<br>• Chapter-specific resources (GitHub, ArXiv, Google)<br>• Complete resource links with icons<br>• Footer with university link & attribution | **Core learning foundation** - Master AI fundamentals through structured chapters, interactive design, and curated external resources |
 | **`index.html`** | **Complete AI Overview** | • 400+ tools & frameworks<br>• AI/ML Technology Ladder<br>• 9 major categories<br>• Enterprise stack combos<br>• Comprehensive glossary | **Ultimate starting point** - Master the entire AI ecosystem with visual ladders, stack comparisons, and 50+ use cases ready to implement |
 | **`tech.html`** | **Technical Deep Dive** | • 100+ business use cases<br>• Production architectures<br>• Stack recommendations<br>• Enterprise applications | **Production focus** - Transform ideas into enterprise solutions with 20+ architectures and real business applications |
-| **`architect_aq.html`** | **Interview Preparation** | • 100+ architect questions<br>• 16 technical categories<br>• Difficulty-ranked questions<br>• Updated with sample answers for key questions | **Career acceleration** - Ace AI interviews and advance your career with architect-level questions and answers |
+| **`interview_qa.html`** | **Interview Preparation** | • 100+ architect questions<br>• 16 technical categories<br>• Difficulty-ranked questions<br>• Updated with sample answers for key questions | **Career acceleration** - Ace AI interviews and advance your career with architect-level questions and answers |
 | **`todo.txt`** | **Progress Tracking** | • Task management<br>• Learning milestones<br>• Personal progress | **Structured learning** - Keep track of your AI journey with organized milestones |
 
 ## 🎓 Learning Paths & Progression
@@ -25,7 +26,7 @@ This comprehensive learning platform provides **everything you need** to master 
 ```
 📚 Start → index.html (Get the big picture)
 🏗️ Build → tech.html (Learn architectures)
-🎖️ Excel → architect_aq.html (Master interviews)
+🎖️ Excel → interview_qa.html (Master interviews)
 ```
 
 ### 🔄 **Use Case Flow**
@@ -50,7 +51,7 @@ This comprehensive learning platform provides **everything you need** to master 
 - **Stack Selector Quick Reference**: Pair any business use case with the perfect tech stack
 - **Implementation Details**: Orchestration patterns, models, RAG configurations, and safety measures
 
-### 🏆 **`architect_aq.html` - Interview Mastery**
+### 🏆 **`interview_qa.html` - Interview Mastery**
 - **Architect-Level Questions**: 100 questions across systems, MLOps, security, governance
 - **16 Technical Categories**: From data governance to case studies
 - **Difficulty Tagging**: Easy-Medium-Hard progression with sample answers
@@ -83,7 +84,7 @@ By the end of your journey through this repository, you'll be able to:
 
 1. **📖 Start Here**: Open `index.html` for the complete AI ecosystem overview
 2. **🏗️ Dive Deep**: Use `tech.html` for specific business use case implementations
-3. **🎳 Practice**: Ace interviews with `architect_aq.html` prep material
+3. **🎳 Practice**: Ace interviews with `interview_qa.html` prep material
 4. **📝 Track Progress**: Use `todo.txt` to organize your learning journey
 
 ## 🎯 Who This Repository Helps
