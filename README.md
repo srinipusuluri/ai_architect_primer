@@ -16,7 +16,7 @@ This comprehensive learning platform provides **everything you need** to master 
 |------|------------------|---------------------|--------------------------|
 | **`index.html`** | **Complete AI Overview** | • 400+ tools & frameworks<br>• AI/ML Technology Ladder<br>• 9 major categories<br>• Enterprise stack combos<br>• Comprehensive glossary | **Ultimate starting point** - Master the entire AI ecosystem with visual ladders, stack comparisons, and 50+ use cases ready to implement |
 | **`tech.html`** | **Technical Deep Dive** | • 100+ business use cases<br>• Production architectures<br>• Stack recommendations<br>• Enterprise applications | **Production focus** - Transform ideas into enterprise solutions with 20+ architectures and real business applications |
-| **`architect_aq.html`** | **Interview Preparation** | • 100+ architect questions<br>• 16 technical categories<br>• Difficulty-ranked questions<br>• Sample answers with hints | **Career acceleration** - Ace AI interviews and advance your career with architect-level questions and answers |
+| **`architect_aq.html`** | **Interview Preparation** | • 100+ architect questions<br>• 16 technical categories<br>• Difficulty-ranked questions<br>• Updated with sample answers for key questions | **Career acceleration** - Ace AI interviews and advance your career with architect-level questions and answers |
 | **`todo.txt`** | **Progress Tracking** | • Task management<br>• Learning milestones<br>• Personal progress | **Structured learning** - Keep track of your AI journey with organized milestones |
 
 ## 🎓 Learning Paths & Progression

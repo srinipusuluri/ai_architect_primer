@@ -532,6 +532,18 @@
                         <div class="category">Model Selection</div>
                         <div class="difficulty hard">Hard</div>
                         <div class="answer-hint">Discuss data size requirements, task complexity, latency constraints, and cost considerations.</div>
+                        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+                        <div class="answer-content">
+                            <h4>Sample Answer:</h4>
+                            <p>My choice depends on several factors:</p>
+                            <ul>
+                                <li><strong>Task Complexity and Data Size:</strong> For small datasets (<100k samples) or simple tasks like classification/regression, classical ML (SVM, XGBoost) is cost-effective and interpretable. LLMs are most appropriate for large datasets (>1M samples) and complex language tasks where pre-training benefits outweigh training costs. Multi-modal models work best for diverse data types (text, images, audio) requiring cross-modal understanding.</li>
+                                <li><strong>Latency Constraints:</strong> Classical ML and multi-modal models can achieve sub-100ms inference for simple cases, while LLMs typically need 1-5 seconds for token generation unless optimized.</li>
+                                <li><strong>Customization Needs:</strong> Classical ML requires domain-specific feature engineering. LLMs are already broad but need fine-tuning for domain adaptation. Multi-modal models enable fine-grained cross-media understanding without extensive retraining.</li>
+                                <li><strong>Cost Considerations:</strong> Classical ML has the lowest training and inference costs. LLMs have high training costs but low per-server inference costs at scale. Multi-modal models fall between these extremes.</li>
+                            </ul>
+                            <p>Concrete thresholds include using classical ML when data is <1GB, training time <1 hour, and accuracy >90% on tabular data. LLMs when text sequence length >512 tokens and domain-specific knowledge is critical. Multi-modal when features from multiple modalities correlate strongly with the target variable.</p>
+                        </div>
                     </div>
 
                     <div class="question-card">
@@ -539,6 +551,17 @@
                         <div class="category">Model Adaptation</div>
                         <div class="difficulty hard">Hard</div>
                         <div class="answer-hint">Compare computational cost, data requirements, and performance trade-offs for each approach.</div>
+                        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+                        <div class="answer-content">
+                            <h4>Sample Answer:</h4>
+                            <ul>
+                                <li><strong>Fine-tuning:</strong> Updates all model weights, requiring significant compute (GPU-days) and 1k-10k examples. Best for domain-specific tasks where base model capabilities need fundamental changes. Trade-off: High cost but durable performance gains.</li>
+                                <li><strong>LoRA (Low-Rank Adaptation):</strong> Trains only adapter matrices (~0.1-1% parameters), much cheaper than full fine-tuning. Good for instruction tuning on 100-1k examples. Trade-off: Lower cost than fine-tuning but may not match full fine-tuning quality for complex tasks.</li>
+                                <li><strong>Prompt-only approaches:</strong> Zero-shot chain-of-thought or few-shot prompting. No training required, works with base models. Ideal for rapid prototyping or when training budgets are zero. Trade-off: Limited by model's base knowledge and context window.</li>
+                                <li><strong>RAG (Retrieval-Augmented Generation):</strong> Combines retrieval from knowledge base with generation. Requires maintaining vector databases and chunked documents. Excellent for factual Q&A and knowledge-intensive tasks. Trade-off: Adds retrieval latency and complexity but enables up-to-date information without retraining.</li>
+                            </ul>
+                            <p>Choose based on your constraints: Use prompt-only for cost-sensitive exploration, fine-tuning for maximum performance, LoRA for balanced efficiency, and RAG for knowledge-intensive applications requiring current information.</p>
+                        </div>
                     </div>
 
                     <div class="question-card">
